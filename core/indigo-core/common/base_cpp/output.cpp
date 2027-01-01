@@ -95,16 +95,33 @@ void Output::vprintf(const char* format, va_list args_orig)
 #else
         n = vsnprintf(str.ptr(), str.size(), format, args);
 #endif
+        va_end(args);
+
         /* If that worked, return the string. */
         if (n > -1 && n < str.size())
             break;
 
         /* Else try again with more space. */
         int new_size;
-        if (n > -1)                    /* glibc 2.1 */
-            new_size = n + 1;          /* precisely what is needed */
-        else                           /* glibc 2.0 */
-            new_size = str.size() * 2; /* twice the old size */
+        if (n > -1)           /* C99: the length of the whole text */
+            new_size = n + 1; /* precisely what is needed */
+        else
+        {
+#if defined(_WIN32) && !defined(__MINGW32__)
+            // _vsnprintf_l returns -1 both for a short buffer and for an error;
+            // _vscprintf_l gives the length of the whole text or -1 for an error.
+            va_copy(args, args_orig);
+            int len = _vscprintf_l(format, getCLocale(), args);
+            va_end(args);
+            if (len < 0)
+                throw Error("cannot format text: the C library reported an error");
+            new_size = len + 1;
+#else
+            // A C99 vsnprintf returns a negative value only for an error
+            // (for example, a wide character that the locale cannot encode).
+            throw Error("cannot format text: the C library reported an error");
+#endif
+        }
         str.resize(new_size);
     }
 
