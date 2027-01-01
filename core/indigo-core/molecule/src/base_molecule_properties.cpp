@@ -820,7 +820,9 @@ std::unique_ptr<BaseMolecule> BaseMolecule::expandedMonomersToAtoms()
         }
 
         auto& tgroup = tgroup_opt.value().get();
-        if (tgroup.unresolved)
+        // An ambiguous monomer (a HELM list or mixture such as "(E,[dE])") has no
+        // structure of its own: keep it as a monomer, like an unresolved one.
+        if (tgroup.unresolved || !tgroup.fragment)
             continue;
 
         auto monomer_mol = tgroup.fragment->applyTransformation(result->getTemplateAtomTransform(monomer_id), result->getAtomXyz(monomer_id));
@@ -1041,7 +1043,8 @@ std::pair<int, bool> BaseMolecule::_getNeighborLeavingBondDir(
                     b_tgroup_opt = result.tgroups.getTGroup(b_tmpl_idx);
                 }
 
-                if (b_tgroup_opt.has_value())
+                // An ambiguous monomer has no fragment to take the leaving bond from
+                if (b_tgroup_opt.has_value() && b_tgroup_opt.value().get().fragment)
                 {
                     TGroup& b_tgroup = b_tgroup_opt.value().get();
                     // Find SGroup with AP ID

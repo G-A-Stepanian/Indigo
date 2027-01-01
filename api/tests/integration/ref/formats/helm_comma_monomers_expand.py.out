@@ -1,0 +1,17 @@
+*** Issue #3869: expandedMonomersToAtoms() on HELM with ambiguous monomers ***
+PEPTIDE1{[ac].(E,[dE])}$$$$V2.0
+  document: 4 atoms, 3 bonds, 1 monomers
+  molecule: 4 atoms, 3 bonds, 1 monomers
+  expanded molecule saves and loads as KET
+PEPTIDE1{(E,[dE]).A}$$$$V2.0
+  document: 7 atoms, 6 bonds, 1 monomers
+  molecule: 7 atoms, 6 bonds, 1 monomers
+  expanded molecule saves and loads as KET
+PEPTIDE1{A.(E+[dE]).G}$$$$V2.0
+  document: 12 atoms, 11 bonds, 1 monomers
+  molecule: 12 atoms, 11 bonds, 1 monomers
+  expanded molecule saves and loads as KET
+PEPTIDE1{[ac].E}$$$$V2.0
+  document: 13 atoms, 12 bonds, 0 monomers
+  molecule: 13 atoms, 12 bonds, 0 monomers
+  expanded molecule saves and loads as KET
