@@ -1,0 +1,5 @@
+*** Error messages name the atom and the bond type (issue 3992) ***
+molecule issue_3992_hydrogen_count.cml: CML loader: hydrogenCount on atom a1 is less than the number of explicit hydrogens
+molecule issue_3992_hydrogen_count.cml: CML loader: hydrogenCount on atom a1 is less than the number of explicit hydrogens
+query issue_3992_unknown_bond_type.cml: CML loader: unknown bond type: ZZ
+query issue_3992_unknown_bond_type.cml: CML loader: unknown bond type: ZZ

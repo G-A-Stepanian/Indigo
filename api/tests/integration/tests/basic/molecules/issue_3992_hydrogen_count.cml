@@ -1,0 +1,1 @@
+<?xml version="1.0"?><cml><molecule><atomArray><atom id="a1" elementType="C" hydrogenCount="0"/><atom id="a2" elementType="H"/></atomArray><bondArray><bond atomRefs2="a1 a2" order="1"/></bondArray></molecule></cml>
