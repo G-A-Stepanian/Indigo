@@ -10,13 +10,13 @@ C1C=CC=C2IC3=CC=CC=C3C2=1
 ***** SMILES with special aromatic atoms *****
 ***
 [si]1(c(OC)c(c(C)cc1)c2ccccc2)OC: 
-Cc1cc:[Si](OC):c(OC)c1-c1ccccc1
+Cc1:c:c:[Si](OC):c(OC):c:1-c1ccccc1
 Arom:
 Dearom:
 CC1C=C[Si](OC)=C(OC)C=1C1C=CC=CC=1
 ***
 c1ccc2[as]c3ccccc3[siH]c2c1: 
-c1cccc2:[SiH]:c3ccccc3[as]c21
+c1cccc2:[SiH]:c3ccccc3:[as]:c21
 Arom:
 Dearom:
 C1=CC=CC2=[SiH]C3=CC=CC=C3[As]=C21

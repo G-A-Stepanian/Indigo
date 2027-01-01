@@ -745,19 +745,20 @@ void SmilesSaver::_findBondsOutsideAromaticRings()
 {
     _outside_aromatic_rings.assign(_bmol->edgeEnd(), false);
 
-    // Such a bond lies in a ring that leaves the aromatic atoms somewhere.
+    // Such a bond lies in a ring that leaves the lowercase atoms somewhere. A reader knows
+    // aromaticity only from lowercase symbols, so [Te] or [SiH] in a ring counts as leaving it.
     bool ring_leaves_aromatic_atoms = false;
     for (int i = _bmol->edgeBegin(); i != _bmol->edgeEnd() && !ring_leaves_aromatic_atoms; i = _bmol->edgeNext(i))
     {
         const Edge& edge = _bmol->getEdge(i);
-        ring_leaves_aromatic_atoms = _atoms[edge.beg].aromatic != _atoms[edge.end].aromatic && _bmol->getBondTopology(i) == TOPOLOGY_RING;
+        ring_leaves_aromatic_atoms = _atoms[edge.beg].lowercase != _atoms[edge.end].lowercase && _bmol->getBondTopology(i) == TOPOLOGY_RING;
     }
     if (!ring_leaves_aromatic_atoms)
         return;
 
     Array<int> aromatic_atoms;
     for (int i = _bmol->vertexBegin(); i != _bmol->vertexEnd(); i = _bmol->vertexNext(i))
-        if (_atoms[i].aromatic)
+        if (_atoms[i].lowercase)
             aromatic_atoms.push(i);
 
     Graph aromatic_part;
@@ -767,7 +768,7 @@ void SmilesSaver::_findBondsOutsideAromaticRings()
     for (int i = _bmol->edgeBegin(); i != _bmol->edgeEnd(); i = _bmol->edgeNext(i))
     {
         const Edge& edge = _bmol->getEdge(i);
-        if (!_atoms[edge.beg].aromatic || !_atoms[edge.end].aromatic || _bmol->getBondTopology(i) != TOPOLOGY_RING)
+        if (!_atoms[edge.beg].lowercase || !_atoms[edge.end].lowercase || _bmol->getBondTopology(i) != TOPOLOGY_RING)
             continue;
         const int part_edge = aromatic_part.findEdgeIndex(mapping[edge.beg], mapping[edge.end]);
         _outside_aromatic_rings[i] = aromatic_part.getEdgeTopology(part_edge) != TOPOLOGY_RING;

@@ -1,0 +1,13 @@
+*** SMILES round-trip of aromatic rings (issue 4155) ***
+tellurophene: C4 H4 Te, 5 bonds
+  canonical c1:c:c:c:[Te]:1 -> C4 H4 Te, 5 bonds, same, dearomatized C1[Te]C=CC=1
+  smiles [Te]1:c:c:c:c:1 -> C4 H4 Te, 5 bonds, same, dearomatized [Te]1C=CC=C1
+silabenzene: C5 H6 Si, 6 bonds
+  canonical c1:c:c:c:c:[SiH]:1 -> C5 H6 Si, 6 bonds, same, dearomatized C1[SiH]=CC=CC=1
+  smiles c1:c:c:[SiH]:c:c:1 -> C5 H6 Si, 6 bonds, same, dearomatized C1C=C[SiH]=CC=1
+thiophene: C4 H4 S, 5 bonds
+  canonical c1ccc[s]1 -> C4 H4 S, 5 bonds, same, dearomatized C1SC=CC=1
+  smiles [s]1cccc1 -> C4 H4 S, 5 bonds, same, dearomatized S1C=CC=C1
+selenophene: C4 H4 Se, 5 bonds
+  canonical c1ccc[se]1 -> C4 H4 Se, 5 bonds, same, dearomatized C1[Se]C=CC=1
+  smiles [se]1cccc1 -> C4 H4 Se, 5 bonds, same, dearomatized [Se]1C=CC=C1
