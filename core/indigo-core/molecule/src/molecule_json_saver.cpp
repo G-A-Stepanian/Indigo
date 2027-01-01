@@ -1951,6 +1951,24 @@ void MoleculeJsonSaver::saveRoot(BaseMolecule& mol, JsonWriter& writer)
     writer.EndObject(); // root
 }
 
+namespace
+{
+    // With an empty core, BaseMolecule::hasCoord finds no coordinates even when the R-group members have them.
+    bool rgroupsHaveCoord(BaseMolecule& mol)
+    {
+        for (int i = 1; i <= mol.rgroups.getRGroupCount(); ++i)
+        {
+            PtrReusablePool<BaseMolecule>& fragments = mol.rgroups.getRGroup(i).fragments;
+            for (int j = fragments.begin(); j != fragments.end(); j = fragments.next(j))
+            {
+                if (BaseMolecule::hasCoord(fragments[j]))
+                    return true;
+            }
+        }
+        return false;
+    }
+}
+
 void MoleculeJsonSaver::saveMolecule(BaseMolecule& bmol, JsonWriter& writer)
 {
     if (add_stereo_desc)
@@ -1959,7 +1977,7 @@ void MoleculeJsonSaver::saveMolecule(BaseMolecule& bmol, JsonWriter& writer)
     std::unique_ptr<BaseMolecule> mol(bmol.neu());
     mol->clone_KeepIndices(bmol);
 
-    if (!BaseMolecule::hasCoord(*mol))
+    if (!BaseMolecule::hasCoord(*mol) && !(mol->vertexCount() == 0 && rgroupsHaveCoord(*mol)))
     {
         MoleculeLayout ml(*mol, false);
         ml.layout_orientation = UNSPECIFIED;

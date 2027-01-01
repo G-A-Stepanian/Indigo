@@ -1,0 +1,75 @@
+{
+    "root": {
+        "nodes": [
+            {
+                "$ref": "rg1"
+            }
+        ]
+    },
+    "rg1": {
+        "rlogic": {
+            "number": 1
+        },
+        "type": "rgroup",
+        "fragments": [
+            {
+                "atoms": [
+                    {
+                        "label": "C",
+                        "location": [
+                            5.000,
+                            -3.000,
+                            0.000
+                        ]
+                    },
+                    {
+                        "label": "O",
+                        "location": [
+                            6.000,
+                            -3.000,
+                            0.000
+                        ]
+                    }
+                ],
+                "bonds": [
+                    {
+                        "type": 1,
+                        "atoms": [
+                            0,
+                            1
+                        ]
+                    }
+                ]
+            },
+            {
+                "atoms": [
+                    {
+                        "label": "C",
+                        "location": [
+                            5.000,
+                            -6.000,
+                            0.000
+                        ]
+                    },
+                    {
+                        "label": "N",
+                        "location": [
+                            6.000,
+                            -6.000,
+                            0.000
+                        ]
+                    }
+                ],
+                "bonds": [
+                    {
+                        "type": 1,
+                        "atoms": [
+                            0,
+                            1
+                        ]
+                    }
+                ]
+            }
+        ]
+    }
+}

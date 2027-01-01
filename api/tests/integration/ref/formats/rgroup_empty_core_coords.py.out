@@ -1,0 +1,13 @@
+*** 4116 R-group member coordinates with an empty core ***
+*** rgroup_empty_core ***
+rgroup_empty_core.ket:SUCCEED
+ |RG:_R1={CO},{CN}|
+*** rgroup_empty_core_v3000 ***
+rgroup_empty_core_v3000.ket:SUCCEED
+ |RG:_R1={CO},{CN}|
+*** rgroup_with_core ***
+rgroup_with_core.ket:SUCCEED
+C%91.[*:1]%91 |$;_R1$,RG:_R1={CO},{CN}|
+*** rgroup_empty_core_nocoords ***
+rgroup_empty_core_nocoords.ket:SUCCEED
+ |RG:_R1={CO},{CN}|
