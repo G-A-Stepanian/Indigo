@@ -1,0 +1,9 @@
+*** 3D V2000 canonical SMILES and atom/bond order (issue 4163) ***
+issue_4163_heptadiene.mol: C/C=C\[C@@H](F)/C=C/C
+  swap atoms 1 and 12: C/C=C\[C@@H](F)/C=C/C same
+  reversed atoms: C/C=C\[C@@H](F)/C=C/C same
+  rotated atoms, flipped bonds: C/C=C\[C@@H](F)/C=C/C same
+issue_4163_arabitol.mol: OC([C@@H](O)CO)[C@@H](O)CO
+  flip bond 3-5: OC([C@@H](O)CO)[C@@H](O)CO same
+  reversed atoms: OC([C@@H](O)CO)[C@@H](O)CO same
+  rotated atoms, flipped bonds: OC([C@@H](O)CO)[C@@H](O)CO same

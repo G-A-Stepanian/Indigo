@@ -231,7 +231,7 @@ tetrahedral-0234-00 (#214): C[C@@H](Cl)[C@@H](C)Cl
 tetrahedral-0235-00 (#215): C[C@H](Cl)[C@H](C)Cl
 tetrahedral-0237-00 (#216): CC12C3CCC4(C)C5C(CC4C3CC=C1C[C@@H](O)C[C@H]2O)O[C@]1(CC(C(Cl)Cl)C(C)CO1)C5C
 tetrahedral-0238-00 (#217): C/C=C\[C@@H](C)CC
-tetrahedral-0239-00 (#218): [2H]NC(=O)[C@@]1(C(C)/C=C\C)[C@@](C(C)/C=C\C)(C(N)=O)[C@]1(C(C)/C=C\C)C(N)=O
+tetrahedral-0239-00 (#218): [2H]NC(=O)C1(C(C)/C=C\C)[C@@](C(C)/C=C\C)(C(N)=O)[C@]1(C(C)/C=C\C)C(N)=O
 tetrahedral-0240-00 (#219): CC1[C@H](C)[C@@H]1C
 tetrahedral-0241-00 (#220): CC1[C@H](C)[C@@H]1C
 tetrahedral-0242-00 (#221): CC1[C@H](C)[C@@H]1C
@@ -1148,7 +1148,7 @@ Database: molecules/empty1.sdf
 #200: C[C@H](Cl)[C@H](C)Cl
 #201: CC12C3CCC4(C)C5C(CC4C3CC=C1C[C@@H](O)C[C@H]2O)O[C@]1(CC(C(Cl)Cl)C(C)CO1)C5C
 #202: C/C=C\[C@@H](C)CC
-#203: [2H]NC(=O)[C@@]1(C(C)/C=C\C)[C@@](C(C)/C=C\C)(C(N)=O)[C@]1(C(C)/C=C\C)C(N)=O
+#203: [2H]NC(=O)C1(C(C)/C=C\C)[C@@](C(C)/C=C\C)(C(N)=O)[C@]1(C(C)/C=C\C)C(N)=O
 #204: CC1[C@H](C)[C@@H]1C
 #205: CC1[C@H](C)[C@@H]1C
 #206: CC1[C@H](C)[C@@H]1C

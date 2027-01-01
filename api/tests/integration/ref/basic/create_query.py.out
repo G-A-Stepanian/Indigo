@@ -217,7 +217,7 @@
 215: C[C@H](Cl)[C@H](C)Cl
 216: CC12C3CCC4(C)C5C(CC4C3CC=C1C[C@@H](O)C[C@H]2O)O[C@]1(CC(C(Cl)Cl)C(C)CO1)C5C
 217: C/C=C\[C@@H](C)CC
-218: [2H]NC(=O)[C@@]1(C(C)/C=C\C)[C@@](C(C)/C=C\C)(C(N)=O)[C@]1(C(C)/C=C\C)C(N)=O
+218: [2H]NC(=O)C1(C(C)/C=C\C)[C@@](C(C)/C=C\C)(C(N)=O)[C@]1(C(C)/C=C\C)C(N)=O
 219: CC1[C@H](C)[C@@H]1C
 220: CC1[C@H](C)[C@@H]1C
 221: CC1[C@H](C)[C@@H]1C

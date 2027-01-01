@@ -343,7 +343,7 @@ int MoleculeAutomorphismSearch::_edge_rank(Graph& graph, int edge_idx, const voi
         // Check parity
         const Edge& edge = mol.getEdge(edge_idx);
         bool beg_valid = (self._getStereo(self._stereocenter_state[edge.beg]) == _VALID);
-        bool end_valid = (self._getStereo(self._stereocenter_state[edge.beg]) == _VALID);
+        bool end_valid = (self._getStereo(self._stereocenter_state[edge.end]) == _VALID);
         if (beg_valid && end_valid)
         {
             if (self._cistrans_stereo_bond_parity[edge_idx] == 1)
@@ -1029,14 +1029,52 @@ bool MoleculeAutomorphismSearch::_isStereocenterMappedRigid(Molecule& mol, int i
     return true;
 }
 
+namespace
+{
+    // Sign of a side of a cis-trans bond after the mapping: +1 if the mapped substituent takes the
+    // same position in the pair of the mapped bond, -1 if the other one, 0 if it cannot be found.
+    // A substituent can be an ignored (implicit) hydrogen that has no image; the other substituent
+    // of the pair is used then, because the pairs are sorted by atom index and an unmapped
+    // hydrogen says nothing about the order of the images.
+    int mappedPairSign(const int* subst, const int* subst_mapped, const int* mapping)
+    {
+        for (int k = 0; k < 2; k++)
+        {
+            int v = subst[k];
+            if (v < 0 || mapping[v] < 0)
+                continue;
+            for (int j = 0; j < 4; j++)
+                if (subst_mapped[j] == mapping[v])
+                    return (j % 2 == k) ? 1 : -1;
+            return 0;
+        }
+        return 0;
+    }
+}
+
 bool MoleculeAutomorphismSearch::_isCisTransBondMappedRigid(Molecule& mol, int i, const int* mapping)
 {
     int parity = mol.cis_trans.getParity(i);
-    int parity2 = MoleculeCisTrans::applyMapping(parity, mol.cis_trans.getSubstituents(i), mapping, false);
+    const int* subst = mol.cis_trans.getSubstituents(i);
 
     const Edge& edge = mol.getEdge(i);
     int i2 = mol.findEdgeIndex(mapping[edge.beg], mapping[edge.end]);
-    if (mol.cis_trans.getParity(i2) != parity2)
+    int parity_mapped = mol.cis_trans.getParity(i2);
+
+    if (parity_mapped != 0)
+    {
+        const int* subst_mapped = mol.cis_trans.getSubstituents(i2);
+        int sign_beg = mappedPairSign(subst, subst_mapped, mapping);
+        int sign_end = mappedPairSign(subst + 2, subst_mapped, mapping);
+        if (sign_beg != 0 && sign_end != 0)
+        {
+            int parity2 = (sign_beg * sign_end > 0) ? parity : (parity == MoleculeCisTrans::CIS ? MoleculeCisTrans::TRANS : MoleculeCisTrans::CIS);
+            return parity_mapped == parity2;
+        }
+    }
+
+    int parity2 = MoleculeCisTrans::applyMapping(parity, subst, mapping, false);
+    if (parity_mapped != parity2)
         return false;
 
     return true;
