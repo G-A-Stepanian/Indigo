@@ -39,7 +39,7 @@ MoleculeInChI::MoleculeInChI(Output& output) : _output(output), CP_INIT, TL_CP_G
 
 void MoleculeInChI::outputInChI(Molecule& mol)
 {
-    _output.printf(prefix);
+    _output.printf("%s", prefix);
 
     if (mol.vertexCount() < 1)
         return;
@@ -208,7 +208,7 @@ bool MoleculeInChI::_printInChILayer(_PrintLayerFuncBase& print_func, const char
 
     if (layer_string.size() != 0 && layer_string[0] != 0)
     {
-        _output.printf(layer_prefix);
+        _output.printf("%s", layer_prefix);
         _output.writeString(layer_string.ptr());
         return true;
     }

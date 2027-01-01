@@ -59,7 +59,7 @@ using namespace indigo;
 
 #define CHECK_OPT_TYPE(name, type)                                                                                                                             \
     if (typeMap.at(name) != type)                                                                                                                              \
-    throw Error("Property type mismatch", name)
+    throw Error("Property \"%s\" type mismatch", name)
 
 #define SETTER_GETTER_BOOL_OPTION(option) [](int enabled) { option = (enabled != 0); }, [](int& enabled) { enabled = (option != 0); }
 

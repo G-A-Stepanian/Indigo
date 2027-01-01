@@ -643,7 +643,7 @@ void MoleculeFingerprintBuilder::_makeFingerprint(BaseMolecule& mol)
                 builder.packFingerprintFCFP(order, buf);
                 break;
             default:
-                throw Error("Unknown Morgan similarity type %s", similarityType);
+                throw Error("Unknown Morgan similarity type %d", static_cast<int>(similarityType));
             }
 
             memcpy(getSim(), buf.ptr(), static_cast<size_t>(_parameters.fingerprintSizeSim()));
@@ -659,7 +659,7 @@ void MoleculeFingerprintBuilder::_makeFingerprint(BaseMolecule& mol)
                 _makeFingerprint_calcChem(mol);
                 break;
             default:
-                throw Error("Unknown non-Morgan similarity type %s", similarityType);
+                throw Error("Unknown non-Morgan similarity type %d", static_cast<int>(similarityType));
             }
         }
     }

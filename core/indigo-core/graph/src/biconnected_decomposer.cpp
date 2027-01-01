@@ -104,7 +104,7 @@ bool BiconnectedDecomposer::isArticulationPoint(int idx) const
 const Array<int>& BiconnectedDecomposer::getIncomingComponents(int idx) const
 {
     if (!isArticulationPoint(idx))
-        throw Error("vertex %d is not articulation point");
+        throw Error("vertex %d is not articulation point", idx);
 
     return *_component_ids[idx];
 }

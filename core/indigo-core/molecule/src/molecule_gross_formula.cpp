@@ -326,7 +326,7 @@ void MoleculeGrossFormula::_toString(const Array<int>& gross, ArrayOutput& outpu
         if (first_written)
             output.printf(" ");
 
-        output.printf(Element::toString(counters[i].elem));
+        output.printf("%s", Element::toString(counters[i].elem));
         if (counters[i].counter > 1)
             output.printf("%d", counters[i].counter);
         first_written = true;
@@ -385,11 +385,11 @@ void MoleculeGrossFormula::_toString(const std::map<int, int>& isotopes, ArrayOu
             else
             {
                 output.printf("%d", counters[i].isotope);
-                output.printf(Element::toString(counters[i].elem));
+                output.printf("%s", Element::toString(counters[i].elem));
             }
         }
         else
-            output.printf(Element::toString(counters[i].elem));
+            output.printf("%s", Element::toString(counters[i].elem));
 
         if (counters[i].counter > 1)
             output.printf("%d", counters[i].counter);
@@ -455,7 +455,7 @@ void MoleculeGrossFormula::_toStringIUPAC(const std::map<int, int>& isotopes, Ar
         }
         else
         {
-            output.printf(Element::toString(counters[i].elem));
+            output.printf("%s", Element::toString(counters[i].elem));
         }
 
         if (counters[i].counter > 1)

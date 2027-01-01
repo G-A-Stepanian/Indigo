@@ -941,7 +941,7 @@ void CmlLoader::_loadMoleculeElement(XMLHandle& handle)
             else if (strncmp(query_type, "Any", 3) == 0)
                 bond = std::make_unique<QueryMolecule::Bond>();
             else
-                throw Error("unknown bond type: %d", order);
+                throw Error("unknown bond type: %s", query_type);
 
             const char* bond_topology = elem->Attribute("topology");
             if (bond_topology != 0)
@@ -1014,7 +1014,12 @@ void CmlLoader::_loadMoleculeElement(XMLHandle& handle)
                 h--;
 
         if (h < 0)
-            throw Error("hydrogenCount on atom %d is less than the number of explicit hydrogens");
+        {
+            for (const auto& it : atoms_id)
+                if (it.second == i)
+                    throw Error("hydrogenCount on atom %s is less than the number of explicit hydrogens", it.first.c_str());
+            throw Error("hydrogenCount on atom %d is less than the number of explicit hydrogens", i);
+        }
 
         if (_mol != 0)
             _mol->setImplicitH(i, h);

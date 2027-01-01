@@ -442,14 +442,14 @@ void MoleculeRenderInternal::_bondSingle(BondDescr& bd, const BondEnd& be1, cons
     case BOND_STEREO_BOLD: {
         std::string msg = "Unexpected single bond stereo type: ";
         msg.append(std::to_string(bd.stereodir));
-        throw Error(msg.data());
+        throw Error("%s", msg.data());
     }
     break;
 
     default: {
         std::string msg = "Unknown single bond stereo type: ";
         msg.append(std::to_string(bd.stereodir));
-        throw Error(msg.data());
+        throw Error("%s", msg.data());
     }
     break;
     }

@@ -414,7 +414,7 @@ void MoleculeMass::massComposition(BaseMolecule& mol, Array<char>& str)
             if (first_written)
                 output.printf(" ");
 
-            output.printf(Element::toString(counters[i].elem));
+            output.printf("%s", Element::toString(counters[i].elem));
             output.printf(" %.2f", counters[i].weight);
             first_written = true;
         }

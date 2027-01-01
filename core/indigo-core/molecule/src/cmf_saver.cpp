@@ -468,7 +468,7 @@ void CmfSaver::_encodeAtom(Molecule& mol, int idx, const Array<int>& mapping)
         if (len < 1)
             throw Error("empty pseudo-atom");
         if (len > 255)
-            throw Error("pseudo-atom labels %d characters long are not supported (255 is the limit)", len);
+            throw Error("pseudo-atom labels %zu characters long are not supported (255 is the limit)", len);
 
         _encode(CMF_PSEUDOATOM);
         _encode((byte)len);

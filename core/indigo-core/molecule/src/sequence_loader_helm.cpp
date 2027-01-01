@@ -96,7 +96,7 @@ std::string SequenceLoader::readHelmMonomerAlias(KetDocument& document, MonomerC
                 monomer_alias += ch;
         }
         if (_scanner.isEOF())
-            throw Error(unexpected_eod);
+            throw Error("%s", unexpected_eod);
         if (ch != ']')
             throw Error("Unexpected symbol. Expected ']' but found '%c'.", ch);
         if (smiles) // Monomer alias not found in library - try read as smiles
@@ -236,7 +236,7 @@ std::string SequenceLoader::readHelmMonomerAlias(KetDocument& document, MonomerC
         }
     }
     if (_scanner.isEOF())
-        throw Error(unexpected_eod);
+        throw Error("%s", unexpected_eod);
     return monomer_alias;
 }
 
@@ -318,7 +318,7 @@ SequenceLoader::MonomerInfo SequenceLoader::readHelmMonomer(KetDocument& documen
     if (ch == ',' || ch == '+' || ch == ':') // looks like ambiguous
     {
         if (!inside_parentheses)
-            throw Error("Unexpected symbol '%c'. Ambiguous monomers should be defined in ().");
+            throw Error("Unexpected symbol '%c'. Ambiguous monomers should be defined in ().", ch);
         std::string count;
         is_ambiguous = true;
         ch = readCount(count); // in ch==':' read count and return next char
@@ -1097,7 +1097,7 @@ void SequenceLoader::loadHELM(KetDocument& document)
                 }
                 else if (ch == -1)
                 {
-                    throw Error(unexpected_eod);
+                    throw Error("%s", unexpected_eod);
                 }
                 else
                 {
@@ -1201,7 +1201,7 @@ void SequenceLoader::loadHELM(KetDocument& document)
                 return document.addExplicitConnection(endpoint1, endpoint2);
             }();
             if (_scanner.isEOF())
-                throw Error(unexpected_eod);
+                throw Error("%s", unexpected_eod);
             ch = _scanner.lookNext();
             if (ch == '"')
             {
@@ -1209,12 +1209,12 @@ void SequenceLoader::loadHELM(KetDocument& document)
                 std::string annotation;
                 _scanner.readWord(annotation, "\"");
                 if (_scanner.isEOF())
-                    throw Error(unexpected_eod);
+                    throw Error("%s", unexpected_eod);
                 if (_scanner.lookNext() != '"')
                     throw Error("Unexpected symbol. Expected '\"' but found '%c'.", _scanner.lookNext());
                 _scanner.skip(1); // skip '"'
                 if (_scanner.isEOF())
-                    throw Error(unexpected_eod);
+                    throw Error("%s", unexpected_eod);
                 connection.setTextAnnotation(annotation);
                 ch = _scanner.lookNext();
             }
@@ -1261,7 +1261,7 @@ void SequenceLoader::loadHELM(KetDocument& document)
         }
     }
     if (helm_part != helm_parts::End)
-        throw Error(unexpected_eod);
+        throw Error("%s", unexpected_eod);
 }
 
 void SequenceLoader::applyDoubleStrandLayout(KetDocument& document, const std::vector<PairedStrands>& paired_strands, const polymer_map& used_polymer_nums)

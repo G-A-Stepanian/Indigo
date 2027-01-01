@@ -1958,7 +1958,7 @@ void MoleculeRenderInternal::_prepareLabelText(int aid)
                 else if (ad.label == ELEM_H && isotope == TRITIUM)
                     output.printf("T");
                 else
-                    output.printf(Element::toString(ad.label));
+                    output.printf("%s", Element::toString(ad.label));
             else if (ad.type == AtomDesc::TYPE_QUERY)
                 _writeQueryAtomToString(output, aid);
             else
@@ -1990,7 +1990,7 @@ void MoleculeRenderInternal::_prepareLabelText(int aid)
                 hasNoAttachmentIndex |= (apIdx == -1);
             }
             if (hasAttachmentIndex && hasNoAttachmentIndex)
-                throw Error("RSite %d is invalid: some attachments indices are specified and some are not");
+                throw Error("RSite %d is invalid: some attachments indices are specified and some are not", aid);
             if (hasNoAttachmentIndex)
                 ad.rSiteAttachmentIndexCount = 0;
             else
@@ -2134,7 +2134,7 @@ void MoleculeRenderInternal::_prepareLabelText(int aid)
 
             TextItem& itemValence = _data.textitems[tiValence];
             itemValence.fontsize = FONT_SIZE_ATTR;
-            bprintf(itemValence.text, _valenceText(valence));
+            bprintf(itemValence.text, "%s", _valenceText(valence));
             _cw.setTextItemSize(itemValence);
 
             ad.rightMargin += _settings.labelInternalOffset;

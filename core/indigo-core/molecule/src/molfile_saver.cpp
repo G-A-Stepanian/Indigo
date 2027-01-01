@@ -1758,7 +1758,8 @@ void MolfileSaver::_writeCtab2000(Output& output, BaseMolecule& mol, bool query)
         if (list.size() < 1)
             throw Error("internal: atom list size is zero");
 
-        output.printf("M  ALS %3d%3d %c ", _atom_mapping[atom_idx], list.size(), query_atom_type == QueryMolecule::QUERY_ATOM_NOTLIST ? 'T' : 'F');
+        output.printf("M  ALS %3d%3d %c ", _atom_mapping[atom_idx], static_cast<int>(list.size()),
+                      query_atom_type == QueryMolecule::QUERY_ATOM_NOTLIST ? 'T' : 'F');
 
         for (auto& qatom : list)
         {
@@ -2147,7 +2148,7 @@ void MolfileSaver::_writeAttachmentValues2000(Output& output, BaseMolecule& frag
         }
     }
 
-    output.printf("M  APO%3d", orders.size());
+    output.printf("M  APO%3d", static_cast<int>(orders.size()));
 
     for (auto it = orders.begin(); it != orders.end(); it++)
         output.printf(" %3d %3d", it->first, it->second);

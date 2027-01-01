@@ -27,7 +27,7 @@ namespace indigo
     class BingoError : public Exception
     {
     public:
-        explicit BingoError(const char* format, ...);
+        explicit BingoError(const char* format, ...) INDIGO_PRINTF_FORMAT(2, 3);
     };
 
 } // namespace indigo

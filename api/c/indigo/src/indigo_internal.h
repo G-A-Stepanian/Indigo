@@ -470,7 +470,7 @@ DLLEXPORT _SessionLocalContainer<Indigo>& indigoSelf();
 class DLLEXPORT IndigoError : public Exception
 {
 public:
-    explicit IndigoError(const char* format, ...);
+    explicit IndigoError(const char* format, ...) INDIGO_PRINTF_FORMAT(2, 3);
 };
 
 class IndigoOptionHandlerSetter

@@ -870,7 +870,7 @@ std::string SequenceSaver::saveBILN(KetDocument& doc)
     static const char* biln_export_error = "Only amino acids and CHEMs with BILN codes can get exported to BILN.";
 
     if (doc.moleculesRefs().size() > 0)
-        throw Error(biln_export_error);
+        throw Error("%s", biln_export_error);
 
     struct BilnNode
     {
@@ -907,19 +907,19 @@ std::string SequenceSaver::saveBILN(KetDocument& doc)
     {
         auto monomer_class = doc.getMonomerClass(monomer_id);
         if (monomer_class != MonomerClass::AminoAcid && monomer_class != MonomerClass::CHEM)
-            throw Error(biln_export_error);
+            throw Error("%s", biln_export_error);
         const auto& monomer = monomers.at(monomer_id);
         if (monomer->monomerType() != KetBaseMonomer::MonomerType::Monomer)
-            throw Error(biln_export_error);
+            throw Error("%s", biln_export_error);
         const int node_idx = static_cast<int>(nodes.size());
         auto const& template_id = monomer->templateId();
         auto const& monomer_template = templates.at(template_id);
         auto aliasBILN_id = toUType(MonomerTemplate::StringProps::aliasBILN);
         if (!monomer_template.hasStringProp(aliasBILN_id))
-            throw Error(biln_export_error);
+            throw Error("%s", biln_export_error);
         const auto& aliasBILN = monomer_template.getStringProp(aliasBILN_id);
         if (aliasBILN.size() == 0)
-            throw Error(biln_export_error);
+            throw Error("%s", biln_export_error);
         nodes.push_back({monomer_id, monomer->alias(), aliasBILN, template_id, monomer_class});
         monomer_ref_to_node.emplace(monomer->ref(), node_idx);
     }
@@ -932,13 +932,13 @@ std::string SequenceSaver::saveBILN(KetDocument& doc)
 
     auto read_endpoint = [&](const KetConnectionEndPoint& ep) -> std::pair<int, std::string> {
         if (!hasKetStrProp(ep, monomerId) || !hasKetStrProp(ep, attachmentPointId))
-            throw Error(biln_export_error);
+            throw Error("%s", biln_export_error);
         if (hasKetStrProp(ep, moleculeId) || hasKetStrProp(ep, atomId))
-            throw Error(biln_export_error);
+            throw Error("%s", biln_export_error);
         const auto& monomer_ref = getKetStrProp(ep, monomerId);
         const auto node_it = monomer_ref_to_node.find(monomer_ref);
         if (node_it == monomer_ref_to_node.end())
-            throw Error(biln_export_error);
+            throw Error("%s", biln_export_error);
         const auto& ap = getKetStrProp(ep, attachmentPointId);
         std::ignore = get_biln_attachment_idx(ep);
         const auto& node = nodes.at(node_it->second);
@@ -953,7 +953,7 @@ std::string SequenceSaver::saveBILN(KetDocument& doc)
     for (const auto& connection : doc.connections())
     {
         if (connection.connType() != KetConnection::TYPE::SINGLE)
-            throw Error(biln_export_error);
+            throw Error("%s", biln_export_error);
         const auto& ep1 = connection.ep1();
         const auto& ep2 = connection.ep2();
         auto [node1, ap1] = read_endpoint(ep1);

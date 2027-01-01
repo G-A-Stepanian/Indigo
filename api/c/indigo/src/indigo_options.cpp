@@ -25,7 +25,7 @@
 static void setStrValue(const char* source, char* dest, int len)
 {
     if (strlen(source) > len)
-        throw IndigoError("invalid string value len: expected len: %d, actual len: %d", len, strlen(source));
+        throw IndigoError("invalid string value len: expected len: %d, actual len: %zu", len, strlen(source));
     strcpy(dest, source);
 }
 

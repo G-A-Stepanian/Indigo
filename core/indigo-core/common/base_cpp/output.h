@@ -62,9 +62,9 @@ namespace indigo
         void writeCR();
         void writeArray(const Array<char>& data);
 
-        void printf(const char* format, ...);
-        void vprintf(const char* format, va_list args);
-        void printfCR(const char* format, ...);
+        void printf(const char* format, ...) INDIGO_PRINTF_FORMAT(2, 3);
+        void vprintf(const char* format, va_list args) INDIGO_PRINTF_FORMAT(2, 0);
+        void printfCR(const char* format, ...) INDIGO_PRINTF_FORMAT(2, 3);
     };
 
     class DLLEXPORT OutputSeek
@@ -79,7 +79,7 @@ namespace indigo
         FileOutput(Encoding filename_encoding, const char* filename);
         explicit FileOutput(const char* name);
         // explicit FileOutput (const char *format, ...);
-        explicit FileOutput(bool append, const char* format, ...);
+        explicit FileOutput(bool append, const char* format, ...) INDIGO_PRINTF_FORMAT(3, 4);
         FileOutput(FileOutput&&) = delete;
         FileOutput& operator=(FileOutput&&) = delete;
         FileOutput(const FileOutput&) = delete;
@@ -146,5 +146,5 @@ namespace indigo
         void flush() override;
     };
 
-    DLLEXPORT void bprintf(Array<char>& buf, const char* format, ...);
+    DLLEXPORT void bprintf(Array<char>& buf, const char* format, ...) INDIGO_PRINTF_FORMAT(2, 3);
 }

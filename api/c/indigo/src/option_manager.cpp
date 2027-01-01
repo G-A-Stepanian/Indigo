@@ -151,7 +151,7 @@ void IndigoOptionManager::getOptionValueStr(const char* name, Array<char>& value
         break;
     }
     default:
-        throw Error("Property type mismatch", name);
+        throw Error("Property \"%s\" type mismatch", name);
         break;
     }
 }
@@ -192,7 +192,7 @@ void IndigoOptionManager::getOptionType(const char* name, Array<char>& value) co
 
     auto copyString = [](const char* source, char* dest, int len) {
         if (strlen(source) > len)
-            throw Error("invalid string value len: expected len: %d, actual len: %d", len, strlen(source));
+            throw Error("invalid string value len: expected len: %d, actual len: %zu", len, strlen(source));
         memset(dest, ' ', len);
         strcpy(dest, source);
     };

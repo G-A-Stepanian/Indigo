@@ -135,7 +135,7 @@ CEXPORT int indigoRemoveConstraints(int item, const char* str_type)
         QueryMolecule& qmol = ia.mol.asQueryMolecule();
 
         if (strcasecmp(str_type, "smarts") == 0)
-            throw IndigoError("indigoRemoveConstraints(): type 'smarts' is not supported", str_type);
+            throw IndigoError("indigoRemoveConstraints(): type '%s' is not supported", str_type);
 
         std::unique_ptr<QueryMolecule::Atom> atom;
         IndigoQueryMolecule::parseAtomConstraint(str_type, NULL, atom);

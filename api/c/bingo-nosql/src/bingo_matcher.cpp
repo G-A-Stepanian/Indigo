@@ -366,7 +366,7 @@ float BaseMatcher::esimateRemainingTime(float& delta)
 
 void errorHandler(const char* message, void*)
 {
-    throw Exception(message);
+    throw Exception("%s", message);
 }
 
 void threadFunc(BaseSubstructureMatcher* matcher)

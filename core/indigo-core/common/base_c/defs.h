@@ -88,6 +88,16 @@ typedef unsigned int UINT32;
 #endif
 #endif
 
+// Lets GCC and Clang check the arguments of a printf-style function.
+// fmt and args are 1-based; for a non-static member function `this` is 1.
+#ifndef INDIGO_PRINTF_FORMAT
+#if defined(__GNUC__) || defined(__clang__)
+#define INDIGO_PRINTF_FORMAT(fmt, args) __attribute__((format(printf, fmt, args)))
+#else
+#define INDIGO_PRINTF_FORMAT(fmt, args)
+#endif
+#endif
+
 #ifndef CEXPORT
 #ifndef __cplusplus
 #define CEXPORT EXPORT_SYMBOL

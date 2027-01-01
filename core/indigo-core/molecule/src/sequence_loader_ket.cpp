@@ -1184,18 +1184,18 @@ void SequenceLoader::load3LetterSequence(KetDocument& document)
 
         // monomer name is uppercase then two lowercase letter
         if (!std::isalpha(ch) || !std::isupper(ch))
-            throw Error(wrong_format);
+            throw Error("%s", wrong_format);
         std::string monomer(1, ch);
         for (auto i = 0; i < 2;) // read two chars
         {
             if (_scanner.isEOF())
-                throw Error(wrong_format);
+                throw Error("%s", wrong_format);
             ch = _scanner.readChar();
             if (ch == '\n' || ch == '\r')
                 continue;
             i++;
             if (!std::isalpha(ch) || !std::islower(ch))
-                throw Error(wrong_format);
+                throw Error("%s", wrong_format);
             monomer += ch;
         }
         if (STANDARD_MIXED_PEPTIDES_NAME_TO_ALIAS.count(monomer) > 0)

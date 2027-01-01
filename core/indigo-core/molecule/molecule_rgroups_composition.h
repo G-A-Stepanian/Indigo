@@ -195,7 +195,7 @@ namespace indigo
                 case ORDER:
                     return "ordered";
                 default:
-                    throw Error("Unknown option %s", opt);
+                    throw Error("Unknown option %d", static_cast<int>(opt));
                 }
             }
 

@@ -43,7 +43,7 @@ namespace indigo
         Exception(const Exception&) = default;
         ~Exception() = default;
 
-        explicit Exception(const char* format, ...);
+        explicit Exception(const char* format, ...) INDIGO_PRINTF_FORMAT(2, 3);
 
         const char* message() const noexcept
         {
@@ -53,7 +53,7 @@ namespace indigo
         {
             return _message;
         };
-        void appendMessage(const char* format, ...);
+        void appendMessage(const char* format, ...) INDIGO_PRINTF_FORMAT(2, 3);
 
     protected:
         char _message[1024];
@@ -67,7 +67,7 @@ public                                                                          
         ExceptionName() = delete;                                                                                                                              \
                                                                                                                                                                \
     public:                                                                                                                                                    \
-        explicit ExceptionName(const char* format, ...);                                                                                                       \
+        explicit ExceptionName(const char* format, ...) INDIGO_PRINTF_FORMAT(2, 3);                                                                            \
     }
 
 #define DECL_EXCEPTION2(ExceptionName, Parent) class DLLEXPORT DECL_EXCEPTION_BODY(ExceptionName, Parent)

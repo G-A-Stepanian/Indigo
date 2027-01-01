@@ -260,7 +260,7 @@ int MolfileLoader::_getElement(const char* buf)
 
     size_t len = strlen(buf);
     if (len > 3)
-        throw Error("Internal error in MolfileLoader::_getElement: len = %d > 3", len);
+        throw Error("Internal error in MolfileLoader::_getElement: len = %zu > 3", len);
 
     for (size_t i = 0; i < len; i++)
     {
