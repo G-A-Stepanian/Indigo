@@ -102,6 +102,7 @@ namespace indigo
         bool _checkCisTransInvalid(Molecule& mol, int bond_idx);
         void _findAllPossibleCisTrans(Molecule& mol);
         void _findAllPossibleCisTransOneStep(Molecule& mol);
+        void _findStereocenterOrbitParities(Molecule& mol);
 
         struct EdgeInfo
         {
@@ -128,6 +129,10 @@ namespace indigo
         };
         TL_CP_DECL(Array<int>, _stereocenter_state);
         TL_CP_DECL(Array<int>, _cistrans_bond_state);
+
+        // Parity of absolute stereocenters relative to the approximation orbits
+        // of their substituents; empty outside the final search
+        Array<int> _stereocenter_orbit_parity;
 
         // Target stereocenters and cis-trans bond for checking permutation parity
         int _target_stereocenter, _target_bond;

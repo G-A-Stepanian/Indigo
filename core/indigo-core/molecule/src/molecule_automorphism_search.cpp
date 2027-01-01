@@ -18,6 +18,8 @@
 
 #include "molecule/molecule_automorphism_search.h"
 
+#include <unordered_map>
+
 #include "base_cpp/cancellation_handler.h"
 #include "base_cpp/profiling.h"
 #include "graph/graph_decomposer.h"
@@ -213,9 +215,59 @@ void MoleculeAutomorphismSearch::process(Molecule& mol)
 
     if (find_canonical_ordering)
     {
+        _findStereocenterOrbitParities(mol);
+
         profTimerStart(t0, "mol_auto.final_search");
         AutomorphismSearch::process(mol);
         profTimerStop(t0);
+
+        _stereocenter_orbit_parity.clear();
+    }
+}
+
+void MoleculeAutomorphismSearch::_findStereocenterOrbitParities(Molecule& mol)
+{
+    // The parity of an absolute stereocenter relative to the orbits of its
+    // substituents (found without stereo) does not change under any automorphism
+    // that keeps stereo. Comparing it in _compareStereo separates equivalent
+    // connected components that differ only in stereo, for example enantiomers;
+    // without it the search tries every mapping between such components (#3941).
+    // It is used only for orbits that span several connected components, so the
+    // order inside a single component (for example a meso compound) is unchanged.
+    // Stereocenters in AND/OR groups are skipped: a whole group may be inverted.
+    _stereocenter_orbit_parity.clear_resize(mol.vertexEnd());
+    _stereocenter_orbit_parity.zerofill();
+
+    const MoleculeStereocenters& stereocenters = mol.stereocenters;
+    if (stereocenters.size() == 0)
+        return;
+
+    GraphDecomposer decomposer(mol);
+    if (decomposer.decompose() < 2)
+        return;
+
+    // Connected component of the first atom of each orbit, or -2 if the orbit
+    // has atoms in several components
+    std::unordered_map<int, int> orbit_component;
+    for (int i = mol.vertexBegin(); i != mol.vertexEnd(); i = mol.vertexNext(i))
+    {
+        int comp = decomposer.getComponent(i);
+        auto it = orbit_component.emplace(_approximation_orbits[i], comp).first;
+        if (it->second != comp)
+            it->second = -2;
+    }
+
+    for (int i = stereocenters.begin(); i != stereocenters.end(); i = stereocenters.next(i))
+    {
+        int atom_index = stereocenters.getAtomIndex(i);
+        if (_getStereo(_stereocenter_state[atom_index]) != _VALID || stereocenters.getType(atom_index) != MoleculeStereocenters::ATOM_ABS)
+            continue;
+        if (orbit_component[_approximation_orbits[atom_index]] != -2)
+            continue;
+
+        int parity = 0;
+        if (_validStereocenterByAtom(atom_index, _approximation_orbits, &parity) == _VALID)
+            _stereocenter_orbit_parity[atom_index] = parity;
     }
 }
 
@@ -834,6 +886,13 @@ int MoleculeAutomorphismSearch::_compareStereo(Molecule& mol, int v1, int v2, co
     diff = stereocenters.getType(v1) - stereocenters.getType(v2);
     if (diff != 0)
         return diff;
+
+    if (self._stereocenter_orbit_parity.size() > 0)
+    {
+        diff = self._stereocenter_orbit_parity[v1] - self._stereocenter_orbit_parity[v2];
+        if (diff != 0)
+            return diff;
+    }
 
     return 0;
 }

@@ -1,0 +1,6 @@
+****** Issue #3941: canonicalSmiles() on many equivalent disconnected components ******
+CID 157432142: CC(C)(C)[C@H]1CCCC[C@H]1C(C)(C)C.CC(C)(C)[C@@H]1CCCC[C@H]1C(C)(C)C.CC(C)(C)[C@@H]1CCCC[C@H]1C(C)(C)C.CC(C)(C)[C@@H]1CCCC[C@H]1C(C)(C)C.CC(C)(C)[C@H]1CCCC[C@@H]1C(C)(C)C.CC(C)(C)[C@H]1CCCC[C@@H]1C(C)(C)C.CC(C)(C)[C@H]1CCCC[C@@H]1C(C)(C)C.CC(C)(C)[C@H]1CCC[C@H]1C(C)(C)C.CC(C)(C)[C@@H]1CCC[C@H]1C(C)(C)C.CC(C)(C)[C@@H]1CCC[C@H]1C(C)(C)C.CC(C)(C)[C@@H]1CCC[C@H]1C(C)(C)C.CC(C)(C)[C@H]1CCC[C@@H]1C(C)(C)C.CC(C)(C)[C@H]1CCC[C@@H]1C(C)(C)C.CC(C)(C)[C@H]1CCC[C@@H]1C(C)(C)C.CC(C)(C)[C@H]1CCCCC[C@H]1C(C)(C)C.CC(C)(C)[C@@H]1CCCCC[C@H]1C(C)(C)C.CC(C)(C)[C@@H]1CCCCC[C@H]1C(C)(C)C.CC(C)(C)[C@H]1CCCCC[C@@H]1C(C)(C)C.CC(C)(C)[C@H]1CCCCC[C@@H]1C(C)(C)C
+  same components as the input: True
+  the same for 18 other component orders: True
+4 + 4 enantiomers: same components True, order-independent True
+8 + 8 enantiomers: same components True, order-independent True
