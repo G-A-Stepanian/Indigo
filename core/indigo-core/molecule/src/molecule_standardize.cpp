@@ -1086,6 +1086,9 @@ void MoleculeStandardizer::_fixDirectionOfWedgeBonds(BaseMolecule& mol)
             if ((from != -1) && (to != -1))
             {
                 mol.setBondDirection(vertex.neiEdge(from), 0);
+                // A wedge starts at the first atom of the bond, so it must be the stereocenter
+                if (mol.getEdge(vertex.neiEdge(to)).beg != i)
+                    mol.swapEdgeEnds(vertex.neiEdge(to));
                 mol.setBondDirection(vertex.neiEdge(to), bond_dir);
             }
         }

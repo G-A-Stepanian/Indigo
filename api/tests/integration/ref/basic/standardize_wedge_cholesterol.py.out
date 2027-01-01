@@ -1,0 +1,10 @@
+*** 4156 standardize-fix-direction-wedge-bonds: wedge end ***
+standardize_wedge_cholesterol_c17_first wedges: 1-2 up, 2-3 down, 12-11 up, 13-14 down, 18-19 up, 22-23 up, 24-25 up, 27-28 up
+standardize_wedge_cholesterol_c17_first.mol:SUCCEED
+standardize_wedge_cholesterol_c17_first same molecule after reloading: True
+standardize_wedge_cholesterol_c20_first wedges: 7-8 down, 9-7 up, 12-11 up, 16-15 up, 17-18 down, 24-26 up, 21-27 up, 13-28 up
+standardize_wedge_cholesterol_c20_first.mol:SUCCEED
+standardize_wedge_cholesterol_c20_first same molecule after reloading: True
+standardize_wedge_ring wedges: 2-1 up, 7-8 down
+standardize_wedge_ring.mol:SUCCEED
+standardize_wedge_ring same molecule after reloading: True
