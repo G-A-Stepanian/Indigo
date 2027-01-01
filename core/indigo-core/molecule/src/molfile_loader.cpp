@@ -184,6 +184,44 @@ void MolfileLoader::loadQueryMolBlock3000(QueryMolecule& mol)
     _postLoad();
 }
 
+namespace
+{
+    // A counts line holds the version tag V2000 or V3000 at columns 35-39 after two numeric fields
+    bool isCountsLine(const std::string& line)
+    {
+        if (line.size() < 39)
+            return false;
+        for (int i = 0; i < 6; i++)
+            if (!isdigit((unsigned char)line[i]) && line[i] != ' ')
+                return false;
+        return strncasecmp(line.c_str() + 34, "V2000", 5) == 0 || strncasecmp(line.c_str() + 34, "V3000", 5) == 0;
+    }
+
+    bool isBlankLine(const std::string& line)
+    {
+        return line.find_first_not_of(" \t\r") == std::string::npos;
+    }
+
+    // The header of a molfile has three lines. Text copied by hand often loses the first one or gets an empty
+    // line on top; the counts line tells them apart (#4108). Returns 2 or 4 only for those two cases, 3 otherwise.
+    int headerLineCount(Scanner& scanner)
+    {
+        long long pos = scanner.tell();
+        std::string lines[5];
+        int count = 0;
+        while (count < 5 && !scanner.isEOF())
+            scanner.readLine(lines[count++]);
+        scanner.seek(pos, SEEK_SET);
+        if (count > 3 && isCountsLine(lines[3]))
+            return 3;
+        if (count > 2 && isCountsLine(lines[2]))
+            return 2;
+        if (count > 4 && isCountsLine(lines[4]) && isBlankLine(lines[0]))
+            return 4;
+        return 3;
+    }
+}
+
 void MolfileLoader::_readHeader()
 {
     if (_scanner.lookNext() == '$')
@@ -194,8 +232,19 @@ void MolfileLoader::_readHeader()
         _scanner.skipLine(); // Skip $HDR
     }
 
-    // Skip header
-    _scanner.readLine(_bmol->name, true);
+    int header_lines = _rgfile ? 3 : headerLineCount(_scanner);
+    if (header_lines == 4)
+        _scanner.skipLine();
+
+    if (header_lines == 2)
+    {
+        // The name line is the one lost
+        _bmol->name.clear();
+        _bmol->name.push(0);
+    }
+    else
+        // Skip header
+        _scanner.readLine(_bmol->name, true);
     // Check UTF-8 BOM mark in the name
     if (_bmol->name.size() >= 3 && (unsigned char)_bmol->name[0] == 0xEF && (unsigned char)_bmol->name[1] == 0xBB && (unsigned char)_bmol->name[2] == 0xBF)
         _bmol->name.remove(0, 3);
