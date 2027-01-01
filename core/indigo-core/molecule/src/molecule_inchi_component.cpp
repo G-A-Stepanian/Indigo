@@ -18,6 +18,9 @@
 
 #include "molecule/molecule_inchi_component.h"
 
+#include <algorithm>
+#include <cmath>
+
 #include "graph/automorphism_search.h"
 #include "molecule/elements.h"
 
@@ -91,12 +94,14 @@ void MoleculeInChICompoment::_getCanonicalMolecule(Molecule& source_mol, Molecul
     as.refine_reverse_degree = true;
     as.refine_by_sorted_neighbourhood = true;
     as.ignored_vertices = ignored.ptr();
-    as.cb_vertex_cmp = _cmpVertex;
+    as.cb_vertex_cmp = _cmpVertexWithHydrogens;
     as.cb_compare_mapped = _cmpMappings;
     as.cb_check_automorphism = _checkAutomorphism;
     as.context = (void*)this;
 
+    _split_by_hydrogens = _needsHydrogenSplit(source_mol, ignored.ptr());
     as.process(source_mol);
+    _split_by_hydrogens = false;
 
     QS_DEF(Array<int>, canonical_order);
     as.getCanonicalNumbering(canonical_order);
@@ -131,6 +136,89 @@ int MoleculeInChICompoment::_cmpVertex(Graph& graph, int v1, int v2, const void*
         return ret;
 
     return 0;
+}
+
+int MoleculeInChICompoment::_cmpVertexWithHydrogens(Graph& graph, int v1, int v2, const void* context)
+{
+    int ret = _cmpVertex(graph, v1, v2, context);
+    if (ret != 0 || !((const MoleculeInChICompoment*)context)->_split_by_hydrogens)
+        return ret;
+
+    // _checkAutomorphism rejects every mapping that moves hydrogens, so atoms
+    // with different hydrogen counts are never equivalent.
+    Molecule& mol = (Molecule&)graph;
+    return mol.getImplicitH_NoThrow(v1, 0) - mol.getImplicitH_NoThrow(v2, 0);
+}
+
+static bool _isTerminal(Molecule& mol, int v, const int* ignored)
+{
+    const Vertex& vertex = mol.getVertex(v);
+    int degree = 0;
+    for (int i = vertex.neiBegin(); i != vertex.neiEnd(); i = vertex.neiNext(i))
+        if (!ignored[vertex.neiVertex(i)])
+            degree++;
+    return degree == 1;
+}
+
+bool MoleculeInChICompoment::_needsHydrogenSplit(Molecule& mol, const int* ignored)
+{
+    // _cmpVertex compares only the element and the degree. Terminal neighbours of
+    // one atom that are equal by it but have different hydrogen counts (the OH and
+    // the two =O of a sulfate, the OH and =O of a carboxyl) cannot be told apart by
+    // refinement and are separated only when whole mappings are compared, so the
+    // search tries every arrangement of them: the
+    // product over such groups of n! / (n1! * n2! * ...). It is 3 for a sulfate,
+    // so the search grows as 3^k (#3690: 10 sulfates take seconds, 12 do not
+    // finish in 20 s). Splitting these atoms by hydrogen count removes the
+    // growth but gives another canonical numbering, so it is done only when the
+    // product reaches 2^17: smaller molecules keep their layered code.
+    const double limit = 17;
+    double log2_arrangements = 0;
+    QS_DEF(Array<int>, group);
+    QS_DEF(Array<int>, used);
+
+    for (int v = mol.vertexBegin(); v != mol.vertexEnd(); v = mol.vertexNext(v))
+    {
+        if (ignored[v])
+            continue;
+
+        const Vertex& vertex = mol.getVertex(v);
+        used.clear_resize(vertex.degree());
+        used.zerofill();
+
+        int k = 0;
+        for (int i = vertex.neiBegin(); i != vertex.neiEnd(); i = vertex.neiNext(i), k++)
+        {
+            if (used[k] || ignored[vertex.neiVertex(i)] || !_isTerminal(mol, vertex.neiVertex(i), ignored))
+                continue;
+
+            // Neighbours equal to this one by _cmpVertex: their hydrogen counts
+            group.clear();
+            int l = k;
+            for (int j = i; j != vertex.neiEnd(); j = vertex.neiNext(j), l++)
+            {
+                int u = vertex.neiVertex(j);
+                if (used[l] || ignored[u] || !_isTerminal(mol, u, ignored) || _cmpVertex(mol, vertex.neiVertex(i), u, nullptr) != 0)
+                    continue;
+                used[l] = 1;
+                group.push(mol.getImplicitH_NoThrow(u, 0));
+            }
+            if (group.size() < 2)
+                continue;
+
+            // log2 of n! / (n1! * n2! * ...)
+            std::sort(group.ptr(), group.ptr() + group.size());
+            int same = 0;
+            for (int g = 0; g < group.size(); g++)
+            {
+                same = (g > 0 && group[g] == group[g - 1]) ? same + 1 : 1;
+                log2_arrangements += std::log2((double)(g + 1) / same);
+            }
+        }
+        if (log2_arrangements >= limit)
+            return true;
+    }
+    return false;
 }
 
 int MoleculeInChICompoment::_cmpVertexStereo(Molecule& mol, int v1, int v2, const void* /* context */)

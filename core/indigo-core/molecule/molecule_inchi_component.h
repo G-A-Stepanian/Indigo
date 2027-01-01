@@ -55,10 +55,16 @@ namespace indigo
         void _getCanonicalMolecule(Molecule& source_mol, Molecule& cano_mol);
 
         static int _cmpVertex(Graph& graph, int v1, int v2, const void* context);
+        static int _cmpVertexWithHydrogens(Graph& graph, int v1, int v2, const void* context);
         static int _cmpVertexStereo(Molecule& graph, int v1, int v2, const void* context);
         static int _cmpMappings(Graph& graph, const Array<int>& mapping1, const Array<int>& mapping2, const void* context);
 
         static bool _checkAutomorphism(Graph& graph, const Array<int>& mapping, const void* context);
+
+        static bool _needsHydrogenSplit(Molecule& mol, const int* ignored);
+
+        // Set for _getCanonicalMolecule when _needsHydrogenSplit is true
+        bool _split_by_hydrogens = false;
     };
 
 } // namespace indigo
