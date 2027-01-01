@@ -2,7 +2,7 @@
     "root": {
         "nodes": [
             {
-                "$ref": "mol0"
+                "$ref": "monomer0"
             }
         ],
         "connections": [],
@@ -11,6 +11,18 @@
                 "$ref": "monomerTemplate-F___Phenylalanine"
             }
         ]
+    },
+    "monomer0": {
+        "type": "monomer",
+        "id": "0",
+        "seqid": 1,
+        "position": {
+            "x": 26.462500,
+            "y": -7.750000
+        },
+        "expanded": true,
+        "alias": "F",
+        "templateId": "F___Phenylalanine"
     },
     "monomerTemplate-F___Phenylalanine": {
         "type": "monomerTemplate",
@@ -238,269 +250,6 @@
                 "atoms": [
                     8,
                     12
-                ]
-            }
-        ]
-    },
-    "mol0": {
-        "type": "molecule",
-        "atoms": [
-            {
-                "label": "C",
-                "location": [
-                    24.297501,
-                    -6.001000,
-                    0.000000
-                ]
-            },
-            {
-                "label": "C",
-                "location": [
-                    26.027500,
-                    -6.000000,
-                    0.000000
-                ]
-            },
-            {
-                "label": "C",
-                "location": [
-                    25.164499,
-                    -5.501000,
-                    0.000000
-                ]
-            },
-            {
-                "label": "C",
-                "location": [
-                    26.027500,
-                    -7.001000,
-                    0.000000
-                ]
-            },
-            {
-                "label": "C",
-                "location": [
-                    24.297501,
-                    -7.006000,
-                    0.000000
-                ]
-            },
-            {
-                "label": "C",
-                "location": [
-                    25.166500,
-                    -7.501000,
-                    0.000000
-                ]
-            },
-            {
-                "label": "C",
-                "location": [
-                    26.894501,
-                    -7.500000,
-                    0.000000
-                ]
-            },
-            {
-                "label": "C",
-                "location": [
-                    26.895500,
-                    -8.500000,
-                    0.000000
-                ],
-                "stereoLabel": "abs"
-            },
-            {
-                "label": "C",
-                "location": [
-                    27.761499,
-                    -8.999000,
-                    0.000000
-                ]
-            },
-            {
-                "label": "N",
-                "location": [
-                    26.029499,
-                    -9.001000,
-                    0.000000
-                ]
-            },
-            {
-                "label": "H",
-                "location": [
-                    25.163500,
-                    -8.502000,
-                    0.000000
-                ]
-            },
-            {
-                "label": "O",
-                "location": [
-                    27.762501,
-                    -9.999000,
-                    0.000000
-                ]
-            },
-            {
-                "label": "O",
-                "location": [
-                    28.627501,
-                    -8.499000,
-                    0.000000
-                ]
-            }
-        ],
-        "bonds": [
-            {
-                "type": 4,
-                "atoms": [
-                    2,
-                    0
-                ]
-            },
-            {
-                "type": 4,
-                "atoms": [
-                    0,
-                    4
-                ]
-            },
-            {
-                "type": 4,
-                "atoms": [
-                    4,
-                    5
-                ]
-            },
-            {
-                "type": 4,
-                "atoms": [
-                    5,
-                    3
-                ]
-            },
-            {
-                "type": 4,
-                "atoms": [
-                    3,
-                    1
-                ]
-            },
-            {
-                "type": 4,
-                "atoms": [
-                    1,
-                    2
-                ]
-            },
-            {
-                "type": 1,
-                "atoms": [
-                    3,
-                    6
-                ]
-            },
-            {
-                "type": 1,
-                "atoms": [
-                    7,
-                    6
-                ],
-                "stereo": 1
-            },
-            {
-                "type": 1,
-                "atoms": [
-                    7,
-                    8
-                ]
-            },
-            {
-                "type": 1,
-                "atoms": [
-                    7,
-                    9
-                ]
-            },
-            {
-                "type": 1,
-                "atoms": [
-                    9,
-                    10
-                ]
-            },
-            {
-                "type": 2,
-                "atoms": [
-                    8,
-                    11
-                ]
-            },
-            {
-                "type": 1,
-                "atoms": [
-                    8,
-                    12
-                ]
-            }
-        ],
-        "sgroups": [
-            {
-                "type": "SUP",
-                "atoms": [
-                    10
-                ],
-                "name": "H",
-                "class": "LGRP",
-                "bonds": [
-                    10
-                ]
-            },
-            {
-                "type": "SUP",
-                "atoms": [
-                    12
-                ],
-                "name": "OH",
-                "class": "LGRP",
-                "bonds": [
-                    12
-                ]
-            },
-            {
-                "type": "SUP",
-                "atoms": [
-                    0,
-                    1,
-                    2,
-                    3,
-                    4,
-                    5,
-                    6,
-                    7,
-                    8,
-                    9,
-                    11
-                ],
-                "name": "F",
-                "expanded": true,
-                "class": "AA",
-                "attachmentPoints": [
-                    {
-                        "attachmentAtom": 9,
-                        "leavingAtom": 10,
-                        "attachmentId": "R1"
-                    },
-                    {
-                        "attachmentAtom": 8,
-                        "leavingAtom": 12,
-                        "attachmentId": "R2"
-                    }
-                ],
-                "bonds": [
-                    12,
-                    10
                 ]
             }
         ]

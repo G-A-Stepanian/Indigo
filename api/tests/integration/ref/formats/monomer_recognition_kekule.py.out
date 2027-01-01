@@ -1,0 +1,10 @@
+*** Issue #4151: monomer recognition with another Kekule form of the ring ***
+swapped Kekule form (issue)
+  monomer0: alias A, template A___Adenine
+library Kekule form
+  monomer0: alias A, template A___Adenine
+control: label G for the adenine structure
+  monomer0: alias G, template Gua_1
+control: N10 replaced by O
+  monomer0: alias A, template Ade_1
+both Kekule forms give the same KET: True

@@ -44,6 +44,43 @@
 
 using namespace indigo;
 
+namespace
+{
+    // Matches a residue with a library template after aromatizing copies of both, so that the same
+    // aromatic ring written in another Kekulé form is still recognized. Other properties are compared
+    // as in the exact match. On success, templ_to_residue maps template atoms to residue atoms.
+    bool matchResidueAromatized(BaseMolecule& residue, BaseMolecule& templ, Array<int>& templ_to_residue)
+    {
+        std::unique_ptr<BaseMolecule> arom_residue(residue.neu());
+        std::unique_ptr<BaseMolecule> arom_templ(templ.neu());
+        Array<int> residue_atoms; // atom of arom_residue -> atom of residue
+        Array<int> templ_mapping; // atom of templ -> atom of arom_templ
+        arom_residue->clone(residue, &residue_atoms, nullptr);
+        arom_templ->clone(templ, nullptr, &templ_mapping);
+
+        AromaticityOptions options;
+        arom_residue->aromatize(options);
+        arom_templ->aromatize(options);
+
+        MoleculeExactMatcher matcher(*arom_residue, *arom_templ);
+        matcher.flags = MoleculeExactMatcher::CONDITION_ELECTRONS;
+        if (!matcher.find())
+            return false;
+
+        const int* map = matcher.getTargetMapping();
+        templ_to_residue.clear_resize(templ.vertexEnd());
+        templ_to_residue.fffill();
+        for (auto v : templ.vertices())
+        {
+            int q = map[templ_mapping[v]];
+            if (q < 0)
+                return false;
+            templ_to_residue[v] = residue_atoms[q];
+        }
+        return true;
+    }
+}
+
 void BaseMolecule::_fillTemplateSeqIds()
 {
     QS_DEF(Array<int>, ignored_vertices);
@@ -756,10 +793,15 @@ bool BaseMolecule::_replaceExpandedMonomerWithTemplate(int sg_idx, int& tg_id, M
         auto templ_residue = tg.getResidue();
         MoleculeExactMatcher matcher(*residue, *templ_residue);
         matcher.flags = MoleculeExactMatcher::CONDITION_ELECTRONS;
+        Array<int> arom_map;
+        const int* map = nullptr;
         if (matcher.find())
+            map = matcher.getTargetMapping();
+        else if (matchResidueAromatized(*residue, *templ_residue, arom_map))
+            map = arom_map.ptr(); // aromatic ring in another Kekulé form than in the template
+        if (map)
         {
             // check if transform is possible
-            auto map = matcher.getTargetMapping();
             Mat23 transform;
             bool affine = _findAffineTransform(*templ_residue, *residue, transform, map);
             Transformation tform;
