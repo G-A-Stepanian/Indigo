@@ -1,0 +1,19 @@
+*** 4111 R-group atom in several R-groups read from KET ***
+*** ket_rgroup_two ***
+ket_rgroup_two.ket:SUCCEED
+ket_rgroup_two_2000.mol:SUCCEED
+ket_rgroup_two_2000_back.ket:SUCCEED
+ket_rgroup_two_3000.mol:SUCCEED
+ket_rgroup_two_3000_back.ket:SUCCEED
+*** ket_rgroup_three ***
+ket_rgroup_three.ket:SUCCEED
+ket_rgroup_three_2000.mol:SUCCEED
+ket_rgroup_three_2000_back.ket:SUCCEED
+ket_rgroup_three_3000.mol:SUCCEED
+ket_rgroup_three_3000_back.ket:SUCCEED
+*** ket_rgroup_order ***
+ket_rgroup_order.ket:SUCCEED
+ket_rgroup_order_2000.mol:SUCCEED
+ket_rgroup_order_2000_back.ket:SUCCEED
+ket_rgroup_order_3000.mol:SUCCEED
+ket_rgroup_order_3000_back.ket:SUCCEED

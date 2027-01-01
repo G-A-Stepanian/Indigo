@@ -435,7 +435,8 @@ void MoleculeJsonLoader::parseAtoms(const rapidjson::Value& atoms, BaseMolecule&
     for (SizeType i = 0; i < atoms.Size(); i++)
     {
         std::string label;
-        int atom_idx = 0, charge = 0, valence = -1, radical = 0, isotope = 0, elem = 0, rsite_idx = 0;
+        int atom_idx = 0, charge = 0, valence = -1, radical = 0, isotope = 0, elem = 0;
+        std::vector<int> rsite_idxs;
         bool is_not_list = false;
         std::unique_ptr<QueryMolecule::Atom> atomlist;
         const Value& a = atoms[i];
@@ -454,33 +455,34 @@ void MoleculeJsonLoader::parseAtoms(const rapidjson::Value& atoms, BaseMolecule&
             std::string atom_type = a["type"].GetString();
             if (atom_type == "rg-label" && a.HasMember("$refs") && a["$refs"].Size())
             {
-                std::string ref = a["$refs"][0].GetString();
-                if (ref.find("rg-") == 0 && ref.erase(0, 3).size())
+                const Value& refs = a["$refs"];
+                for (SizeType j = 0; j < refs.Size(); ++j)
                 {
-                    rsite_idx = std::stoi(ref);
-                    elem = ELEM_RSITE;
-                    label = "R";
-                    if (a.HasMember("attachmentOrder"))
+                    std::string ref = refs[j].GetString();
+                    if (!(ref.find("rg-") == 0 && ref.erase(0, 3).size()))
+                        throw Error("invalid refs: %s", ref.c_str());
+                    rsite_idxs.push_back(std::stoi(ref));
+                }
+                elem = ELEM_RSITE;
+                label = "R";
+                if (a.HasMember("attachmentOrder"))
+                {
+                    const auto& rattachments = a["attachmentOrder"];
+                    for (SizeType j = 0; j < rattachments.Size(); ++j)
                     {
-                        const auto& rattachments = a["attachmentOrder"];
-                        for (SizeType j = 0; j < rattachments.Size(); ++j)
+                        const auto& rattachment = rattachments[j];
+                        if (rattachment.HasMember("attachmentAtom"))
                         {
-                            const auto& rattachment = rattachments[j];
-                            if (rattachment.HasMember("attachmentAtom"))
+                            auto attindex = rattachment["attachmentAtom"].GetInt();
+                            int attid = -1;
+                            if (rattachment.HasMember("attachmentId"))
                             {
-                                auto attindex = rattachment["attachmentAtom"].GetInt();
-                                int attid = -1;
-                                if (rattachment.HasMember("attachmentId"))
-                                {
-                                    attid = rattachment["attachmentId"].GetInt();
-                                }
-                                mol.setRSiteAttachmentOrder(i, attindex, attid);
+                                attid = rattachment["attachmentId"].GetInt();
                             }
+                            mol.setRSiteAttachmentOrder(i, attindex, attid);
                         }
                     }
                 }
-                else
-                    throw Error("invalid refs: %s", ref.c_str());
             }
             else if (atom_type == "atom-list")
             {
@@ -686,7 +688,7 @@ void MoleculeJsonLoader::parseAtoms(const rapidjson::Value& atoms, BaseMolecule&
             mol.reaction_atom_mapping[atom_idx] = a["mapping"].GetInt();
         }
 
-        if (rsite_idx)
+        for (int rsite_idx : rsite_idxs)
             mol.allowRGroupOnRSite(atom_idx, rsite_idx);
 
         if (a.HasMember("stereoLabel"))
