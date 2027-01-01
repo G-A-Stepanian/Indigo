@@ -1,0 +1,17 @@
+*** 4119 superatom attachment point without a leaving atom ***
+*** ket_ap_no_leaving_two ***
+ket_ap_no_leaving_two.ket:SUCCEED
+ket_ap_no_leaving_two_2000.mol:SUCCEED
+ket_ap_no_leaving_two_3000.mol:SUCCEED
+*** ket_ap_no_leaving_swapped ***
+ket_ap_no_leaving_swapped.ket:SUCCEED
+ket_ap_no_leaving_swapped_2000.mol:SUCCEED
+ket_ap_no_leaving_swapped_3000.mol:SUCCEED
+*** ket_ap_no_leaving_three ***
+ket_ap_no_leaving_three.ket:SUCCEED
+ket_ap_no_leaving_three_2000.mol:SUCCEED
+ket_ap_no_leaving_three_3000.mol:SUCCEED
+*** ket_ap_no_leaving_three_tail ***
+ket_ap_no_leaving_three_tail.ket:SUCCEED
+ket_ap_no_leaving_three_tail_2000.mol:SUCCEED
+ket_ap_no_leaving_three_tail_3000.mol:SUCCEED
