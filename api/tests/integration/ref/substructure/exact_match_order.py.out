@@ -1,0 +1,26 @@
+*** 3910 exactMatch() does not depend on the order of arguments ***
+issue molfile vs SMILES flags='': direct True, opposite True
+issue molfile vs SMILES flags='ALL': direct True, opposite True
+issue molfile vs SMILES flags='STE': direct True, opposite True
+issue molfile vs SMILES flags='NONE': direct True, opposite True
+issue molfile vs SMILES flags='ELE': direct True, opposite True
+issue molfile vs SMILES flags='MAS': direct True, opposite True
+issue molfile vs SMILES flags='FRA': direct True, opposite True
+issue molfile vs SMILES flags='TAU': direct True, opposite True
+issue molfile vs epimer flags='': direct False, opposite False
+issue molfile vs epimer flags='NONE': direct True, opposite True
+C1CC=CCC1 from molfile vs SMILES flags='': direct True, opposite True
+CC1=CCCCC1 from molfile vs SMILES flags='': direct True, opposite True
+C1=CC(=O)NC(=O)N1 from molfile vs SMILES flags='': direct True, opposite True
+C/C=C/C vs CC=CC flags='': direct False, opposite False
+C/C=C/C vs CC=CC flags='NONE': direct True, opposite True
+C/C=C/C vs C/C=C\C flags='': direct False, opposite False
+C/C=C/C vs C/C=C\C flags='NONE': direct True, opposite True
+C/C=C/C vs C/C=C/C flags='': direct True, opposite True
+C/C=C/C vs C/C=C/C flags='NONE': direct True, opposite True
+C[C@H](O)N vs CC(O)N flags='': direct False, opposite False
+C[C@H](O)N vs CC(O)N flags='NONE': direct True, opposite True
+C[C@H](O)N vs C[C@@H](O)N flags='': direct False, opposite False
+C[C@H](O)N vs C[C@@H](O)N flags='NONE': direct True, opposite True
+C1CCC/C=C/CCC1 vs C1CCC/C=C\CCC1 flags='': direct False, opposite False
+C1CCC/C=C/CCC1 vs C1CCC/C=C\CCC1 flags='NONE': direct True, opposite True

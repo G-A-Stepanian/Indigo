@@ -168,6 +168,30 @@ bool MoleculeExactMatcher::_matchBonds(Graph& subgraph, Graph& supergraph, int s
     return matchBonds(query, molecule, sub_idx, super_idx, flags);
 }
 
+namespace
+{
+    // Cis-trans is compared in both directions, as stereocenters are. A double bond in a ring of up to 7 atoms can only be cis, so its
+    // parity is skipped: loaders set it from coordinates but not from SMILES.
+    bool checkCisTrans(BaseMolecule& query, BaseMolecule& target, const int* mapping)
+    {
+        for (int i = query.edgeBegin(); i != query.edgeEnd(); i = query.edgeNext(i))
+        {
+            if (!query.bondStereoCare(i))
+                continue;
+
+            if (query.getEdgeTopology(i) == TOPOLOGY_RING && query.edgeSmallestRingSize(i) <= 7)
+                continue;
+
+            if (query.cis_trans.getParity(i) == 0)
+                throw MoleculeExactMatcher::Error("bond #%d has stereo-care flag, but is not cis-trans bond", i);
+
+            if (MoleculeCisTrans::getMappingParitySign(query, target, i, mapping) < 0)
+                return false;
+        }
+        return true;
+    }
+}
+
 int MoleculeExactMatcher::_embedding(Graph& subgraph, Graph& supergraph, int* core_sub, int* core_super, void* userdata)
 {
     MoleculeExactMatcher* self = (MoleculeExactMatcher*)userdata;
@@ -182,7 +206,9 @@ int MoleculeExactMatcher::_embedding(Graph& subgraph, Graph& supergraph, int* co
         if (!MoleculeStereocenters::checkSub(target, query, core_super, !(self->flags & CONDITION_ISOTOPE)))
             return 1;
 
-        if (!MoleculeCisTrans::checkSub(query, target, core_sub))
+        if (!checkCisTrans(query, target, core_sub))
+            return 1;
+        if (!checkCisTrans(target, query, core_super))
             return 1;
 
         if (!MoleculeAlleneStereo::checkSub(query, target, core_sub))
