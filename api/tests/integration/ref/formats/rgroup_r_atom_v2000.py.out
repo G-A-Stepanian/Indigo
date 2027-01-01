@@ -1,0 +1,11 @@
+*** 4112 R atom of a V2000 molfile ***
+*** rgroup_r_atom_v2000 ***
+rgroup_r_atom_v2000.ket:SUCCEED
+rgroup_r_atom_v2000_back.ket:SUCCEED
+rgroup_r_atom_v2000_back.mol:SUCCEED
+layout: ok
+*** rgroup_r_atoms_v2000 ***
+rgroup_r_atoms_v2000.ket:SUCCEED
+rgroup_r_atoms_v2000_back.ket:SUCCEED
+rgroup_r_atoms_v2000_back.mol:SUCCEED
+layout: ok

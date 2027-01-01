@@ -452,7 +452,13 @@ void MoleculeJsonLoader::parseAtoms(const rapidjson::Value& atoms, BaseMolecule&
         if (a.HasMember("type"))
         {
             std::string atom_type = a["type"].GetString();
-            if (atom_type == "rg-label" && a.HasMember("$refs") && a["$refs"].Size())
+            if (atom_type == "rg-label" && a.HasMember("$refs") && a["$refs"].IsArray() && a["$refs"].Size() == 0)
+            {
+                // An R-site without R-groups, as the KET saver writes it
+                elem = ELEM_RSITE;
+                label = "R";
+            }
+            else if (atom_type == "rg-label" && a.HasMember("$refs") && a["$refs"].Size())
             {
                 std::string ref = a["$refs"][0].GetString();
                 if (ref.find("rg-") == 0 && ref.erase(0, 3).size())
